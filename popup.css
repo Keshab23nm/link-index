@@ -1,0 +1,426 @@
+/*
+ * popup.css - Styles for AI Link Index Mapper
+ * 
+ * This file contains all the CSS styling for the extension popup.
+ * The design follows a clean, minimal aesthetic with good contrast
+ * and readable typography.
+ */
+
+/* ========================================
+   CSS RESET & BASE STYLES
+   ======================================== */
+
+/* Remove default margins and set box-sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base body styles */
+body {
+  /* Set a fixed width for the popup - Chrome extensions need defined dimensions */
+  width: 380px;
+  min-height: 400px;
+  max-height: 600px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+  overflow-y: auto;
+}
+
+/* Main container */
+.container {
+  padding: 16px;
+  background-color: #f8f9fa;
+  min-height: 100%;
+}
+
+/* ========================================
+   HEADER STYLES
+   ======================================== */
+
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.header h1 {
+  font-size: 18px;
+  color: #495057;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+/* ========================================
+   FORM SECTION STYLES
+   ======================================== */
+
+.add-link-section {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+}
+
+/* URL Capture area - contains input and capture button */
+.url-capture {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.url-capture .input-field {
+  flex: 1;
+  /* Make the URL input take remaining space */
+}
+
+/* Input group - label + input */
+.input-group {
+  margin-bottom: 12px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 4px;
+}
+
+/* Common input field styles */
+.input-field {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #333;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input focus state */
+.input-field:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* Readonly input style (for URL field) */
+.input-field[readonly] {
+  background-color: #f8f9fa;
+  cursor: default;
+}
+
+/* Placeholder text color */
+.input-field::placeholder {
+  color: #adb5bd;
+}
+
+/* ========================================
+   BUTTON STYLES
+   ======================================== */
+
+/* Base button styles */
+.btn {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Button hover effect */
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Button active (click) effect */
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Capture URL button */
+.btn-capture {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  white-space: nowrap;
+}
+
+.btn-capture:hover {
+  background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+}
+
+/* Save button */
+.btn-save {
+  width: 100%;
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  color: white;
+  margin-top: 4px;
+}
+
+.btn-save:hover {
+  background: linear-gradient(135deg, #0f8a7f 0%, #32d970 100%);
+}
+
+/* Delete All button */
+.btn-delete-all {
+  width: 100%;
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+  color: white;
+  margin-top: 12px;
+}
+
+.btn-delete-all:hover {
+  background: linear-gradient(135deg, #d42e40 0%, #e0533c 100%);
+}
+
+/* Small action buttons (open, delete) */
+.btn-small {
+  padding: 6px 10px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+.btn-open {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.btn-open:hover {
+  background: #bbdefb;
+}
+
+.btn-delete {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.btn-delete:hover {
+  background: #ffcdd2;
+}
+
+/* ========================================
+   DIVIDER
+   ======================================== */
+
+.divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #dee2e6, transparent);
+  margin: 16px 0;
+}
+
+/* ========================================
+   SAVED LINKS SECTION
+   ======================================== */
+
+.saved-links-section {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 14px;
+  color: #495057;
+  font-weight: 600;
+}
+
+.link-count {
+  font-size: 11px;
+  color: #6c757d;
+  background: #e9ecef;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+/* Container for the links list */
+.links-container {
+  max-height: 250px;
+  overflow-y: auto;
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #ced4da #f8f9fa;
+}
+
+/* Webkit scrollbar styling */
+.links-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.links-container::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 3px;
+}
+
+.links-container::-webkit-scrollbar-thumb {
+  background: #ced4da;
+  border-radius: 3px;
+}
+
+.links-container::-webkit-scrollbar-thumb:hover {
+  background: #adb5bd;
+}
+
+/* Empty state message */
+.empty-message {
+  text-align: center;
+  color: #6c757d;
+  font-size: 13px;
+  padding: 24px 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+}
+
+/* ========================================
+   LINK CARD STYLES
+   ======================================== */
+
+.link-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-left: 4px solid #667eea;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.link-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Last card shouldn't have margin bottom */
+.link-card:last-child {
+  margin-bottom: 0;
+}
+
+/* Link title */
+.link-card .link-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+  /* Truncate long titles */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Link purpose/category */
+.link-card .link-purpose {
+  font-size: 11px;
+  color: #667eea;
+  margin-bottom: 4px;
+  display: inline-block;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Link URL preview */
+.link-card .link-url {
+  font-size: 10px;
+  color: #6c757d;
+  margin-bottom: 8px;
+  /* Truncate long URLs */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Action buttons container */
+.link-card .link-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+  text-align: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e9ecef;
+}
+
+.footer p {
+  font-size: 10px;
+  color: #adb5bd;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+/* Animation for newly added items */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.link-card.new {
+  animation: slideIn 0.3s ease;
+}
+
+/* Success message animation */
+@keyframes fadeInOut {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.toast-message {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  animation: fadeInOut 2s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.toast-message.error {
+  background: #dc3545;
+}

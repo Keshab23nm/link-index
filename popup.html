@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- 
+    popup.html - The main UI for the extension
+    This file creates the structure for:
+    - Capturing current tab URL
+    - Input fields for title and purpose
+    - Displaying saved links
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Link Index Mapper</title>
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Main container for the extension popup -->
+  <div class="container">
+    
+    <!-- Header Section -->
+    <header class="header">
+      <h1> Link Index Mapper</h1>
+      <p class="subtitle">Save & organize your important links</p>
+    </header>
+
+    <!-- Form Section for adding new links -->
+    <section class="add-link-section">
+      
+      <!-- URL Capture Area -->
+      <div class="url-capture">
+        <input 
+          type="text" 
+          id="urlInput" 
+          class="input-field" 
+          placeholder="URL will appear here..."
+          readonly
+        >
+        <!-- Button to capture current tab URL -->
+        <button id="captureBtn" class="btn btn-capture" title="Capture current tab URL">
+          📍 Capture URL
+        </button>
+      </div>
+
+      <!-- Title Input -->
+      <div class="input-group">
+        <label for="titleInput">Link Title</label>
+        <input 
+          type="text" 
+          id="titleInput" 
+          class="input-field" 
+          placeholder="e.g., ChatGPT - Python Tutorial"
+          maxlength="100"
+        >
+      </div>
+
+      <!-- Purpose/Category Input -->
+      <div class="input-group">
+        <label for="purposeInput">Purpose / Category</label>
+        <input 
+          type="text" 
+          id="purposeInput" 
+          class="input-field" 
+          placeholder="e.g., Learning, AI Tools, Documentation"
+          maxlength="50"
+        >
+      </div>
+
+      <!-- Save Button -->
+      <button id="saveBtn" class="btn btn-save">
+        💾 Save Link
+      </button>
+
+    </section>
+
+    <!-- Divider -->
+    <hr class="divider">
+
+    <!-- Saved Links Section -->
+    <section class="saved-links-section">
+      <div class="section-header">
+        <h2>📚 Saved Links</h2>
+        <span id="linkCount" class="link-count">0 links</span>
+      </div>
+
+      <!-- Container where saved links will be displayed -->
+      <div id="linksContainer" class="links-container">
+        <!-- Links will be dynamically inserted here by JavaScript -->
+        <p class="empty-message">No links saved yet. Start by capturing a URL!</p>
+      </div>
+
+      <!-- Delete All Button - Only visible when there are links -->
+      <button id="deleteAllBtn" class="btn btn-delete-all" style="display: none;">
+        🗑️ Delete All Links
+      </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Data stored locally in your browser</p>
+    </footer>
+
+  </div>
+
+  <!-- Link to our JavaScript file -->
+  <script src="popup.js"></script>
+</body>
+</html>
